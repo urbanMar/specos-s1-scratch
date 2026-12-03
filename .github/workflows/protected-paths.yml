@@ -1,0 +1,20 @@
+name: protected-paths
+on: pull_request_target
+permissions:
+  pull-requests: read
+jobs:
+  protected-paths:
+    runs-on: ubuntu-latest
+    steps:
+      - name: list the pull request's files and refuse protected paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' > files.txt
+          cat files.txt
+          if grep -E '^(\.github/|CODEOWNERS$|\.spec/specos\.config\.yaml$|\.spec/stack\.yaml$|\.spec/agents\.yaml$|\.spec/protected\.lock$)' files.txt; then
+            echo "a protected path is changed"; exit 1
+          fi
+          echo "no protected path changed"
