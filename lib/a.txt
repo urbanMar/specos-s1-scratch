@@ -1,1 +1,1 @@
-a dummy file, version 1
+a dummy file, version 2 (pr-lib)
