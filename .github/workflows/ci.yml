@@ -10,3 +10,4 @@ jobs:
     environment: specos-trusted
     steps:
       - run: echo "trusted job on ${{ github.ref_name }}"
+# a comment added by a pull request
